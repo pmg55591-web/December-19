@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>မုန့်ဝယ်ကျွေးမလား ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg,#ffd6e7,#ff9ebf);
+  font-family: sans-serif;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 380px;
+  padding: 35px 20px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 35px #d95d8c55;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+h2 {
+  color: #ff4081;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #777;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 35px;
+  min-height: 55px;
+}
+
+button {
+  border: none;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#yes {
+  background: #ff4081;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  color: #555;
+  position: relative;
+}
+
+#result {
+  color: #ff4081;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: float 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heart">💗</div>
+
+  <h2>မုန့်ဝယ်ကျွေးမလား? 🥺</h2>
+  <p>ချစ်ရတဲ့သူလေးရေ... မုန့်စားချင်လို့ပါ 🍰</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">ကျွေးမယ် ❤️</button>
+    <button id="no">မကျွေးဘူး 😝</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+const no = document.getElementById("no");
+
+function moveButton() {
+  const maxX = Math.max(0, window.innerWidth - no.offsetWidth);
+  const maxY = Math.max(0, window.innerHeight - no.offsetHeight);
+
+  no.style.position = "fixed";
+  no.style.left = Math.random() * maxX + "px";
+  no.style.top = Math.random() * maxY + "px";
+}
+
+no.addEventListener("mouseover", moveButton);
+no.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  moveButton();
+});
+
+function yesClick() {
+  document.getElementById("result").innerHTML =
+    "Yayyyy! ချစ်ဖို့ကောင်းလိုက်တာ 😍❤️<br>မုန့်အများကြီး ဝယ်ကျွေးနော် 🍰";
+
+  for(let i = 0; i < 30; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = ["❤️","💗","💕","💖","🥰"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = "25px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
